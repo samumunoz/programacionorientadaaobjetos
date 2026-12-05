@@ -1,4 +1,4 @@
 # UNIVERSIDAD NACIONAL DE COLOMBIA
-**Actividad:** Actividad 3 - Ejercicios 8.2 y 8.3
+**Actividad:** Actividad  - Ejercicios del 6.4 al 6.8
 **Estudiante:** Samuel Muñoz del Río
 **Docente:** Walter Hugo Arboleda Mazo
