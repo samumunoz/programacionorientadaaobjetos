@@ -1,0 +1,126 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+/**
+ * Ejercicio 6.4 - Manejo de excepciones con interfaz gráfica Swing
+ */
+public class VentanaExcepciones extends JFrame implements ActionListener {
+    private Container contenedor;
+    private JLabel lblNumerador, lblDenominador, lblTexto;
+    private JTextField campoNumerador, campoDenominador, campoTexto;
+    private JCheckBox checkNulo;
+    private JButton btnDividir, btnLongitud, btnLimpiar;
+    private JTextArea areaResultado;
+    private JScrollPane scroll;
+
+    public VentanaExcepciones() {
+        inicio();
+        setTitle("Ejercicio 6.4 - Excepciones");
+        setSize(420, 400);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setResizable(false);
+    }
+
+    private void inicio() {
+        contenedor = getContentPane();
+        contenedor.setLayout(null);
+
+        lblNumerador = new JLabel("Numerador:");
+        lblNumerador.setBounds(20, 20, 120, 23);
+        campoNumerador = new JTextField("10000");
+        campoNumerador.setBounds(150, 20, 230, 23);
+
+        lblDenominador = new JLabel("Denominador:");
+        lblDenominador.setBounds(20, 55, 120, 23);
+        campoDenominador = new JTextField("0");
+        campoDenominador.setBounds(150, 55, 230, 23);
+
+        lblTexto = new JLabel("Cadena de texto:");
+        lblTexto.setBounds(20, 90, 120, 23);
+        campoTexto = new JTextField("Programación OO");
+        campoTexto.setBounds(150, 90, 230, 23);
+
+        checkNulo = new JCheckBox("Asignar null al objeto String");
+        checkNulo.setBounds(150, 120, 230, 23);
+
+        btnDividir = new JButton("Dividir");
+        btnDividir.setBounds(20, 155, 110, 25);
+        btnDividir.addActionListener(this);
+
+        btnLongitud = new JButton("Ver Longitud");
+        btnLongitud.setBounds(145, 155, 120, 25);
+        btnLongitud.addActionListener(this);
+
+        btnLimpiar = new JButton("Limpiar");
+        btnLimpiar.setBounds(280, 155, 100, 25);
+        btnLimpiar.addActionListener(this);
+
+        areaResultado = new JTextArea();
+        areaResultado.setEditable(false);
+        scroll = new JScrollPane(areaResultado);
+        scroll.setBounds(20, 195, 360, 150);
+
+        contenedor.add(lblNumerador);
+        contenedor.add(campoNumerador);
+        contenedor.add(lblDenominador);
+        contenedor.add(campoDenominador);
+        contenedor.add(lblTexto);
+        contenedor.add(campoTexto);
+        contenedor.add(checkNulo);
+        contenedor.add(btnDividir);
+        contenedor.add(btnLongitud);
+        contenedor.add(btnLimpiar);
+        contenedor.add(scroll);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent evento) {
+        if (evento.getSource() == btnDividir) {
+            try {
+                areaResultado.append("Ingresando al primer try\n");
+                double numerador = Double.parseDouble(campoNumerador.getText());
+                double denominador = Double.parseDouble(campoDenominador.getText());
+                if (denominador == 0) {
+                    throw new ArithmeticException();
+                }
+                double cociente = numerador / denominador;
+                areaResultado.append("Resultado = " + cociente + "\n");
+                areaResultado.append("Después de la división\n");
+            } catch (ArithmeticException e) {
+                areaResultado.append("División por cero\n");
+            } catch (NumberFormatException e) {
+                areaResultado.append("Debe ingresar valores numéricos\n");
+            } finally {
+                areaResultado.append("Ingresando al primer finally\n\n");
+            }
+        }
+
+        if (evento.getSource() == btnLongitud) {
+            try {
+                areaResultado.append("Ingresando al segundo try\n");
+                String objeto = campoTexto.getText();
+                if (checkNulo.isSelected()) {
+                    objeto = null;
+                }
+                areaResultado.append("Longitud = " + objeto.length() + "\n");
+                areaResultado.append("Imprimiendo objeto\n");
+            } catch (NullPointerException e) {
+                areaResultado.append("El objeto es nulo\n");
+            } finally {
+                areaResultado.append("Ingresando al segundo finally\n\n");
+            }
+        }
+
+        if (evento.getSource() == btnLimpiar) {
+            areaResultado.setText("");
+        }
+    }
+
+    public static void main(String[] args) {
+        VentanaExcepciones ventana = new VentanaExcepciones();
+        ventana.setVisible(true);
+    }
+}
